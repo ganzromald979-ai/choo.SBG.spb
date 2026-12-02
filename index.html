@@ -60,11 +60,22 @@
   .sec-title em{color:var(--gold-light);font-style:normal}
   .sec-desc{color:var(--muted);margin-bottom:50px;max-width:640px;font-size:16px}
 
+  /* ABOUT - ИСПРАВЛЕНО */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .about-grid p{color:var(--muted);margin-bottom:18px;font-size:16px}
   .about-grid p strong{color:var(--text)}
-  .about-visual{background:radial-gradient(circle,#1a1a1b,#0b0c0d 70%);border:1px solid #343034;border-radius:3px;padding:50px;display:flex;justify-content:center;align-items:center;}
-  .about-visual img { max-width: 200px; width: 100%; height: auto; }
+  .about-visual{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 20px; /* Убрали черный фон и рамки */
+  }
+  .about-visual img {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+  }
 
   .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .svc{background:linear-gradient(145deg,#17181b,#111214);border:1px solid #2b2c30;border-left:2px solid var(--krap);border-radius:3px;padding:27px;transition:0.3s;position:relative;overflow:hidden;}
@@ -176,6 +187,7 @@
     .foot-grid{grid-template-columns:1fr;}
     .nav{height:82px}
     .map-wrapper { padding-bottom: 60%; }
+    .about-visual img { max-width: 200px; }
   }
   @media(max-width:576px){
     .steps{grid-template-columns:1fr}
@@ -255,7 +267,7 @@
       <p>Прозрачная схема работы, оперативное решение вопросов и профессиональная поддержка на каждом этапе. Наша главная цель — обеспечить безопасность вам и вашему бизнесу.</p>
     </div>
     <div class="about-visual">
-      <img src="logo.png" alt="СБ Гроза">
+      <img src="logo.png" alt="СБ Гроза Логотип">
     </div>
   </div>
 </section>
