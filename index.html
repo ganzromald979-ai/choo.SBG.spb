@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ООО ЧОО «СБ Гроза» — Служба Безопасности Гроза</title>
 <meta name="description" content="ООО ЧОО «СБ Гроза»: охрана частной, коммерческой и государственной собственности, физическая и техническая охрана, ГБР, массовые мероприятия. Санкт-Петербург.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cpath d='M50 3 94 16v44c0 29-18 43-44 53C24 103 6 89 6 60V16Z' fill='%230b0b0c' stroke='%23781c25' stroke-width='5'/%3E%3Cpath d='M58 20 35 57h15l-8 39 24-48H51Z' fill='%23d6b45b'/%3E%3C/svg%3E">
+<link rel="icon" href="logo.png" type="image/png">
 <style>
   :root{
     --bg:#090a0b; --bg2:#101113; --card:#151619; --line:#303034;
@@ -23,7 +23,7 @@
 
   /* --- ЛОГОТИПЫ --- */
   .header-logo { display: flex; align-items: center; gap: 12px; }
-  .header-logo svg { height: 50px; width: auto; }
+  .header-logo img { height: 50px; width: auto; object-fit: contain; }
   .header-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
   .header-logo-text span { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
   .header-logo-text b { font-size: 24px; color: var(--gold); font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
@@ -48,7 +48,7 @@
   .hero p{color:#b7b4ad;font-size:17px;margin-bottom:40px;max-width:540px;border-left:2px solid var(--gold);padding-left:20px;line-height:1.75;}
   .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
   .hero-visual{padding:28px 12px;position:relative;display:flex;justify-content:center;align-items:center;}
-  .hero-visual svg{width:100%;max-width:280px;height:auto;filter:drop-shadow(0 18px 35px rgba(0,0,0,.55));}
+  .hero-visual img { width:100%; max-width:320px; height:auto; filter:drop-shadow(0 18px 35px rgba(0,0,0,.85)); }
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:76px}
   .stat{background:linear-gradient(145deg,#17181b,#101113);border:1px solid #292a2d;border-top:1px solid rgba(214,180,91,.65);border-radius:3px;padding:22px;transition:transform 0.3s;}
@@ -64,6 +64,7 @@
   .about-grid p{color:var(--muted);margin-bottom:18px;font-size:16px}
   .about-grid p strong{color:var(--text)}
   .about-visual{background:radial-gradient(circle,#1a1a1b,#0b0c0d 70%);border:1px solid #343034;border-radius:3px;padding:50px;display:flex;justify-content:center;align-items:center;}
+  .about-visual img { max-width: 200px; width: 100%; height: auto; }
 
   .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .svc{background:linear-gradient(145deg,#17181b,#111214);border:1px solid #2b2c30;border-left:2px solid var(--krap);border-radius:3px;padding:27px;transition:0.3s;position:relative;overflow:hidden;}
@@ -84,8 +85,8 @@
   .step h3{font-size:16px;margin-bottom:8px;text-transform:uppercase;color:var(--text)}
   .step p{color:var(--muted);font-size:14px}
 
-  /* КЕЙСЫ И ГРАМОТА */
-  .cases-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;}
+  /* КЕЙСЫ, ГРАМОТЫ И ПАРТНЕРЫ */
+  .cases-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 40px;}
   .diploma-wrapper { background: linear-gradient(145deg,#17181b,#111214); border: 1px solid #2d2e32; border-radius: 3px; padding: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
   .diploma-wrapper:hover { transform: scale(1.02); border-color: var(--gold); }
   .diploma-wrapper img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); display: block; }
@@ -96,6 +97,43 @@
   .close-btn { position: absolute; top: 20px; right: 30px; color: var(--gold-light); font-size: 40px; font-weight: bold; cursor: pointer; }
   .case-text h3 { font-size: 24px; color: var(--gold-light); margin-bottom: 20px; text-transform: uppercase;}
   .case-text p { color: var(--muted); font-size: 16px; margin-bottom: 20px; line-height: 1.7;}
+
+  /* БЛОК ПАРТНЕРОВ / ПЛАШКИ */
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+  }
+  .partner-card {
+    background: linear-gradient(145deg,#17181b,#111214);
+    border: 1px solid #2d2e32;
+    border-radius: 3px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    transition: transform 0.3s, border-color 0.3s;
+    border-left: 3px solid var(--gold);
+  }
+  .partner-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    background: #1a1c20;
+  }
+  .partner-card h4 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .partner-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
 
   /* КОНТАКТЫ И КАРТА */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
@@ -111,25 +149,8 @@
   form textarea{resize:vertical;min-height:120px}
   .form-msg{font-size:14px;color:var(--gold-light);margin-top:16px;display:none;text-align:center;font-weight:600}
 
-  /* Стили для карты */
-  .map-wrapper {
-    margin-top: 40px;
-    border: 1px solid #2d2e32;
-    border-radius: 3px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    position: relative;
-    padding-bottom: 40%; /* Пропорции карты */
-    height: 0;
-  }
-  .map-wrapper iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    filter: grayscale(80%) invert(90%) contrast(110%); /* Темная карта */
-  }
+  .map-wrapper { margin-top: 40px; border: 1px solid #2d2e32; border-radius: 3px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; padding-bottom: 40%; height: 0; }
+  .map-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; filter: grayscale(80%) invert(90%) contrast(110%); }
 
   /* ПОДВАЛ */
   footer{background:#0d0e10;border-top:1px solid rgba(214,180,91,.25);padding:60px 0 30px;font-size:14px;color:var(--muted)}
@@ -148,7 +169,7 @@
     nav ul{display:none;flex-direction:column;position:absolute;top:92px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:24px;gap:20px;}
     nav.open ul{display:flex}
     .burger{display:block}
-    .hero-grid,.about-grid,.contact-grid,.services-grid,.cases-grid{grid-template-columns:1fr}
+    .hero-grid,.about-grid,.contact-grid,.services-grid,.cases-grid,.partners-grid{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
     .steps{grid-template-columns:repeat(2,1fr)}
     .hero-visual{order:-1;margin-bottom:40px}
@@ -167,7 +188,7 @@
     .req-table td:last-child{padding-top:4px;}
     .nav{gap:10px}
     .nav>.btn{padding:12px 14px;font-size:10px}
-    .header-logo svg { height: 36px; }
+    .header-logo img { height: 36px; }
     .header-logo-text b { font-size: 18px; }
     .close-btn { top: 10px; right: 15px; font-size: 30px; }
   }
@@ -179,10 +200,7 @@
 <header>
   <div class="wrap nav">
     <a href="#" class="header-logo">
-      <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 3 94 16v44c0 29-18 43-44 53C24 103 6 89 6 60V16Z" fill="#0b0b0c" stroke="#781c25" stroke-width="5"/>
-        <path d="M58 20 35 57h15l-8 39 24-48H51Z" fill="#d6b45b"/>
-      </svg>
+      <img src="logo.png" alt="СБ Гроза Логотип">
       <div class="header-logo-text">
         <span>Служба Безопасности</span>
         <b>Гроза</b>
@@ -214,11 +232,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 3 94 16v44c0 29-18 43-44 53C24 103 6 89 6 60V16Z" fill="#0b0b0c" stroke="#781c25" stroke-width="3"/>
-        <path d="M50 9 88 21v39c0 25-15 38-38 48C27 98 12 85 12 60V21Z" fill="none" stroke="#d6b45b" stroke-width="1.5"/>
-        <path d="M58 20 35 57h15l-8 39 24-48H51Z" fill="#d6b45b" stroke="#211b10" stroke-width="1"/>
-      </svg>
+      <img src="logo.png" alt="СБ Гроза">
     </div>
   </div>
   <div class="wrap">
@@ -241,10 +255,7 @@
       <p>Прозрачная схема работы, оперативное решение вопросов и профессиональная поддержка на каждом этапе. Наша главная цель — обеспечить безопасность вам и вашему бизнесу.</p>
     </div>
     <div class="about-visual">
-      <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 200px; height: auto;">
-        <path d="M50 3 94 16v44c0 29-18 43-44 53C24 103 6 89 6 60V16Z" fill="#0b0b0c" stroke="#781c25" stroke-width="4"/>
-        <path d="M58 20 35 57h15l-8 39 24-48H51Z" fill="#d6b45b"/>
-      </svg>
+      <img src="logo.png" alt="СБ Гроза">
     </div>
   </div>
 </section>
@@ -273,7 +284,8 @@
     <p>ГБР работает круглосуточно: сотрудники дежурят на посту мониторинга или патрулируют объекты в полной готовности. По сигналу группа выдвигается по кратчайшему маршруту, блокирует объект и локализует угрозу.</p>
   </div>
 </section>
-<!-- КЕЙСЫ И БЛАГОДАРНОСТИ -->
+
+<!-- КЕЙСЫ, ГРАМОТЫ И ПАРТНЕРЫ -->
 <section id="cases">
   <div class="wrap">
     <h2 class="sec-title">Кейсы и <em>благодарности</em></h2>
@@ -294,7 +306,7 @@
     <!-- Грамота 2 -->
     <div class="cases-grid">
       <div class="case-text">
-        <h3>Благодарственное письмо от Администрации Пушкинского района Санкт-Петербурга</h3>
+        <h3>Благодарственное письмо от Администрации Пушкинского района</h3>
         <p>За добросовестный труд, профессиональное мастерство, надёжность и ответственный подход к обеспечению безопасности.</p>
       </div>
       <div class="diploma-wrapper" onclick="openModal('diplom2.jpg', 'Благодарственное письмо Администрации Пушкинского района')">
@@ -302,18 +314,18 @@
       </div>
     </div>
 
-    <!-- Грамота 3 (подставьте свой текст и имя файла картинки) -->
+    <!-- Грамота 3 -->
     <div class="cases-grid">
       <div class="case-text">
-        <h3>Благодарственное письмо от Администрации Фрунзенского района Санкт-Петербурга</h3>
-        <p>За высокий профессионализм,слаженную работу и образцовое обеспечение безопасности.</p>
+        <h3>Благодарственное письмо от Администрации Фрунзенского района</h3>
+        <p>За высокий профессионализм, слаженную работу и образцовое обеспечение безопасности.</p>
       </div>
-      <div class="diploma-wrapper" onclick="openModal('diplom3.jpg', 'Грамота 3')">
-        <img src="diplom3.jpeg" alt="Грамота 3">
+      <div class="diploma-wrapper" onclick="openModal('diplom3.jpeg', 'Благодарственное письмо Администрации Фрунзенского района')">
+        <img src="diplom3.jpeg" alt="Благодарственное письмо Администрации Фрунзенского района">
       </div>
     </div>
 
-    <!-- Грамота 4 (подставьте свой текст и имя файла картинки) -->
+    <!-- Грамота 4 -->
     <div class="cases-grid">
       <div class="case-text">
         <h3>Заголовок 4-го кейса / благодарности</h3>
@@ -322,6 +334,42 @@
       <div class="diploma-wrapper" onclick="openModal('diplom4.jpg', 'Грамота 4')">
         <img src="diplom4.jpg" alt="Грамота 4">
       </div>
+    </div>
+
+    <!-- ПЛАШКИ ПАРТНЕРОВ -->
+    <h3 style="color:var(--gold-light); font-size:20px; margin-bottom:20px; margin-top:50px; text-transform:uppercase;">Наши партнеры и объекты охраны</h3>
+    <div class="partners-grid">
+      
+      <div class="partner-card">
+        <h4>ООО «Приморский Город»</h4>
+        <p>Охрана жилых многоквартирных домов в премиальном районе СПб «Балтийская жемчужина»</p>
+      </div>
+
+      <div class="partner-card">
+        <h4>ГУМРФ имени адмирала С.О. Макарова</h4>
+        <p>Государственный университет морского и речного флота. Охрана объектов вуза.</p>
+      </div>
+
+      <div class="partner-card">
+        <h4>Морская техническая академия им. адм. Д.Н. Сенявина</h4>
+        <p>Охрана учебных корпусов и территории академии.</p>
+      </div>
+
+      <div class="partner-card">
+        <h4>ГУП «Рынки Запорожья»</h4>
+        <p>Обеспечение безопасности и контроль доступа на торговых объектах.</p>
+      </div>
+
+      <div class="partner-card">
+        <h4>ФБУ «Луганский ЦСМ»</h4>
+        <p>Охрана государственного учреждения (Центр стандартизации и метрологии).</p>
+      </div>
+
+      <div class="partner-card">
+        <h4>КП «Азарово»</h4>
+        <p>Охрана территории и контроль доступа коттеджного посёлка на Рублёвке.</p>
+      </div>
+
     </div>
 
   </div>
@@ -334,6 +382,7 @@
     <img id="modalImage" src="" alt="Грамота (полный размер)">
   </div>
 </div>
+
 <!-- PROCESS -->
 <section id="process">
   <div class="wrap">
@@ -361,7 +410,7 @@
         <div class="info-item"><small>E-mail</small><b>chop.SB-Groza@yandex.ru</b></div>
       </div>
       
-      <!-- ФОРМА С ОТПРАВКОЙ НА ПОЧТУ -->
+      <!-- ФОРМА С ОТПРАВКОЙ НА ПОЧТУ (Web3Forms) -->
       <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
         <!-- Скрытые поля Web3Forms -->
         <input type="hidden" name="access_key" value="4b2894f6-a88a-4b89-b0fc-33008c59b888">
@@ -369,7 +418,6 @@
         <input type="hidden" name="from_name" value="Сайт СБ Гроза">
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-        <!-- Поля формы -->
         <div class="field">
           <label>Ваше имя</label>
           <input type="text" name="name" placeholder="Ваше имя" required>
@@ -414,17 +462,14 @@
     <div class="foot-grid">
       <div class="foot-col">
         <div class="header-logo" style="margin-bottom:16px;">
-          <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" style="height:40px;">
-            <path d="M50 3 94 16v44c0 29-18 43-44 53C24 103 6 89 6 60V16Z" fill="#0b0b0c" stroke="#781c25" stroke-width="5"/>
-            <path d="M58 20 35 57h15l-8 39 24-48H51Z" fill="#d6b45b"/>
-          </svg>
+          <img src="logo.png" alt="СБ Гроза" style="height:40px; width:auto;">
           <div class="header-logo-text">
             <span>Служба Безопасности</span>
             <b>Гроза</b>
           </div>
         </div>
         <p>ООО ЧОО «Служба Безопасности Гроза». Комплексная защита бизнеса по всей России.</p>
-        <p style="margin-top:10px; font-size:12px;">Лицензия на осуществление частной охранной деятельности:Л056-00106-78/06097862</p>
+        <p style="margin-top:10px; font-size:12px;">Лицензия на осуществление частной охранной деятельности: Л056-00106-78/06097862</p>
       </div>
       <div class="foot-col">
         <h4>Навигация</h4>
@@ -489,13 +534,19 @@
     }
   });
 
-  // Модальное окно для грамоты
-  function openModal() {
-    document.getElementById('diplomaModal').classList.add('active');
+  // Модальное окно для грамот
+  function openModal(imgSrc, title) {
+    const modal = document.getElementById('diplomaModal');
+    const img = document.getElementById('modalImage');
+    img.src = imgSrc;       // Подставляем путь к картинке
+    img.alt = title;        // Подставляем заголовок (для доступности)
+    modal.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
+
   function closeModal() {
-    document.getElementById('diplomaModal').classList.remove('active');
+    const modal = document.getElementById('diplomaModal');
+    modal.classList.remove('active');
     document.body.style.overflow = '';
   }
 </script>
