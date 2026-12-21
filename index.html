@@ -21,7 +21,6 @@
   section{padding:clamp(64px,7vw,100px) 0;position:relative}
   h1,h2,h3{line-height:1.2;font-weight:700}
 
-  /* --- ЛОГОТИПЫ (УВЕЛИЧЕНЫ) --- */
   .header-logo { display: flex; align-items: center; gap: 14px; }
   .header-logo img { height: 68px; width: auto; object-fit: contain; }
   .header-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
@@ -124,12 +123,36 @@
   .foot-bottom{border-top:1px solid #303136;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;}
   .foot-bottom a{color:var(--gold-light);text-decoration:underline;}
 
-  /* --- COOKIE BANNER (УВЕЛИЧЕН) --- */
-  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:200;background:#141518;border-top:2px solid rgba(214,180,91,.5);padding:26px clamp(20px,4vw,48px);display:none;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 -12px 40px rgba(0,0,0,.65);font-size:16px;color:var(--text);}
-  .cookie-banner.show{display:flex;}
-  .cookie-banner p{max-width:820px;line-height:1.65;font-size:16px;color:#d7d5d0;}
-  .cookie-banner p a{color:var(--gold-light);text-decoration:underline;}
-  .cookie-banner .btn{padding:16px 36px;font-size:13px;flex-shrink:0;}
+  /* ПОЛНОЭКРАННОЕ ОКНО СОГЛАСИЯ */
+  .consent-overlay{
+    position:fixed;inset:0;z-index:9999;
+    background:rgba(9,10,11,.98);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  .consent-overlay.show{display:flex;}
+  .consent-box{
+    max-width:600px;background:#151619;
+    border:1px solid rgba(214,180,91,.5);
+    border-radius:4px;padding:40px 34px;
+    text-align:center;
+    box-shadow:0 0 80px rgba(214,180,91,.15);
+  }
+  .consent-box h2{
+    color:var(--gold-light);font-size:22px;
+    margin-bottom:18px;text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .consent-box p{
+    color:var(--muted);font-size:15px;
+    line-height:1.75;margin-bottom:14px;
+    text-align:left;
+  }
+  .consent-box a{color:var(--gold-light);text-decoration:underline;}
+  .consent-btn{
+    margin-top:22px;padding:18px 40px;font-size:14px;
+    width:100%;
+  }
 
   @media(max-width:992px){
     nav ul{display:none;flex-direction:column;position:absolute;top:104px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:24px;gap:20px;}
@@ -161,13 +184,24 @@
     .header-logo-text b { font-size: 22px; }
     .header-logo-text span { font-size: 10px; }
     .close-btn { top: 10px; right: 15px; font-size: 30px; }
-    .cookie-banner{flex-direction:column;align-items:stretch;padding:20px 18px;font-size:15px;}
-    .cookie-banner p{font-size:15px;}
-    .cookie-banner .btn{width:100%;padding:15px 20px;}
+    .consent-box{padding:28px 20px;}
+    .consent-box h2{font-size:18px;}
+    .consent-box p{font-size:14px;}
+    .consent-btn{padding:16px 20px;font-size:13px;}
   }
 </style>
 </head>
 <body>
+
+<!-- ПОЛНОЭКРАННОЕ ОКНО СОГЛАСИЯ -->
+<div class="consent-overlay" id="consentOverlay" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="consent-box">
+    <h2 id="consentTitle">Согласие на обработку данных</h2>
+    <p>Для работы сайта и анализа посещаемости мы используем технические cookie и сервис <strong>Яндекс.Метрика</strong>. При нажатии «Принять» вы даёте согласие на обработку следующих данных: IP-адрес, файлы cookie, параметры браузера и устройства, данные о посещении страниц.</p>
+    <p>Данные передаются ООО «Яндекс» для целей веб-аналитики. Подробнее — в <a href="privacy.html" target="_blank">Политике конфиденциальности</a>.</p>
+    <button class="btn btn-gold consent-btn" id="consentAccept">Принять и продолжить</button>
+  </div>
+</div>
 
 <!-- HEADER -->
 <header>
@@ -422,8 +456,8 @@
       <tr><td>ОКВЭД</td><td>80.10 Деятельность охранных служб, в том числе частных<br>80.20 Деятельность систем обеспечения безопасности</td></tr>
     </table>
 
-    <h4 style="color:var(--gold); font-size:16px; margin-bottom:20px; margin-top:40px; text-transform:uppercase; letter-spacing:1px;">Cookie</h4>
-    <p style="font-size:13px; color:var(--muted); line-height:1.6;">Сайт использует только технические cookie, необходимые для корректной работы страницы и запоминания вашего выбора в баннере cookie. Сторонние аналитические и рекламные сервисы на сайте не подключены. Для отображения карты используется сервис Яндекс.Карты, который может обрабатывать технические данные пользователя.</p>
+    <h4 style="color:var(--gold); font-size:16px; margin-bottom:20px; margin-top:40px; text-transform:uppercase; letter-spacing:1px;">Cookie и аналитика</h4>
+    <p style="font-size:13px; color:var(--muted); line-height:1.6;">Сайт использует технические cookie и сервис Яндекс.Метрика для анализа посещаемости. Данные обрабатываются только после нажатия кнопки «Принять» в окне согласия. Для отображения карты используется сервис Яндекс.Карты.</p>
 
     <div class="foot-bottom">
       <span>© 2026 ООО ЧОО «СБ Гроза». Все права защищены.</span>
@@ -431,12 +465,6 @@
     </div>
   </div>
 </footer>
-
-<!-- COOKIE BANNER -->
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление об использовании cookie">
-  <p>Сайт использует технические cookie для обеспечения корректной работы страницы. Нажимая «Принять», вы соглашаетесь с использованием cookie. <a href="privacy.html" target="_blank">Политика конфиденциальности</a></p>
-  <button class="btn btn-gold" id="cookieAccept">Принять</button>
-</div>
 
 <script>
   // Модальное окно для грамот
@@ -455,19 +483,45 @@
     document.body.style.overflow = '';
   }
 
-  // Cookie-баннер
+  // ПОЛНОЭКРАННОЕ СОГЛАСИЕ + ДИНАМИЧЕСКАЯ ЗАГРУЗКА ЯНДЕКС.МЕТРИКИ
   (function(){
-    const KEY = 'cookie_consent_v1';
-    const banner = document.getElementById('cookieBanner');
-    const btn = document.getElementById('cookieAccept');
+    const KEY = 'consent_v2';
+    const overlay = document.getElementById('consentOverlay');
+    const btn = document.getElementById('consentAccept');
     let accepted = false;
     try { accepted = localStorage.getItem(KEY) === '1'; } catch(e) {}
-    if (!accepted) {
-      banner.classList.add('show');
+
+    // Функция загрузки Яндекс.Метрики
+    function loadMetrika(){
+      if (window.__ymLoaded) return;
+      window.__ymLoaded = true;
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],
+        k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+
+      ym(ВАШ_ID_СЧЕТЧИКА, 'init', {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+      });
     }
+
+    if (!accepted) {
+      overlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    } else {
+      loadMetrika();
+    }
+
     btn.addEventListener('click', function(){
       try { localStorage.setItem(KEY, '1'); } catch(e) {}
-      banner.classList.remove('show');
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+      loadMetrika();
     });
   })();
 </script>
